@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "hydargard",
+  "version": "${version}",
+  "name": "HydarGard",
+  "description": "This is an example description! Tell everyone what your mod is about!",
+  "authors": [
+    "Me!"
+  ],
+  "contact": {
+    "homepage": "https://fabricmc.net/",
+    "sources": "https://github.com/FabricMC/fabric-example-mod"
+  },
+  "license": "All-Rights-Reserved",
+  "icon": "assets/hydargard/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      {
+        "value": "dev.socksm.hydargard.HydarGard",
+        "adapter": "kotlin"
+      }
+    ],
+    "client": [
+      {
+        "value": "dev.socksm.hydargard.client.HydarGardClient",
+        "adapter": "kotlin"
+      }
+    ]
+  },
+  "mixins": [
+    "hydargard.mixins.json",
+    {
+      "config": "hydargard.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4",
+    "java": ">=25",
+    "fabric-api": "*",
+    "fabric-language-kotlin": "*"
+  }
+}
