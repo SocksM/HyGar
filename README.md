@@ -1,11 +1,6 @@
 # HydarGard
 
-## Setup
+## Settings menu
 
-For setup instructions, please see
-the [Fabric Documentation page](https://docs.fabricmc.net/develop/getting-started/creating-a-project#setting-up) related
-to the IDE that you are using.
-
-## License
-
-This template is available under the CC0 license. Feel free to learn from it and incorporate it in your own projects.
+Run `/hydar`, `/hg`, or `/hydargard` in chat to open the client settings screen. Settings are saved in
+`config/hydargard.properties`.
