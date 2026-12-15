@@ -8,6 +8,8 @@ import java.util.*
 object HyGardSettings {
     private val configFile = FabricLoader.getInstance().configDir.resolve("hydargard.properties")
 
+    const val DIM_BACKGROUND_IDENTIFIER = "dimBackground"
+
     var dimBackground: Boolean = true
         private set
 
@@ -17,7 +19,7 @@ object HyGardSettings {
         try {
             Files.newBufferedReader(configFile).use { reader ->
                 val properties = Properties().apply { load(reader) }
-                dimBackground = properties.booleanProperty("dimBackground", true)
+                dimBackground = properties.booleanProperty(DIM_BACKGROUND_IDENTIFIER, true)
             }
         } catch (exception: IOException) {
             throw IllegalStateException("Could not load HydarGard settings from $configFile", exception)
@@ -36,7 +38,7 @@ object HyGardSettings {
             Files.createDirectories(configFile.parent)
             Files.newBufferedWriter(configFile).use { writer ->
                 Properties().apply {
-                    setProperty("dimBackground", dimBackground.toString())
+                    setProperty(DIM_BACKGROUND_IDENTIFIER, dimBackground.toString())
                 }.store(writer, "HydarGard client settings")
             }
         } catch (exception: IOException) {
