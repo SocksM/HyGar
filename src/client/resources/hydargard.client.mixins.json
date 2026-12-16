@@ -3,7 +3,9 @@
   "package": "dev.socksm.hydargard.client.mixin",
   "compatibilityLevel": "JAVA_25",
   "client": [
-    "ExampleClientMixin"
+    "itemcost.AbstractContainerScreenAccessor",
+    "itemcost.LowestCostItemHighlighterMixin",
+    "itemcost.LowestCostItemHighlighterInventoryMixin"
   ],
   "injectors": {
     "defaultRequire": 1

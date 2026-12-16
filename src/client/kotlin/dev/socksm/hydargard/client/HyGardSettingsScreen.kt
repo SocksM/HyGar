@@ -34,6 +34,20 @@ class HyGardSettingsScreen : Screen(Component.literal("HydarGard Settings")) {
             { HyGardSettings.dimBackground },
             HyGardSettings::toggleDimBackground
         ),
+        SettingEntry(
+            "Highlight lowest-cost equipment",
+            "Mark the lowest-cost equipment item in your inventory with a yellow $.",
+            Category.INVENTORY,
+            { HyGardSettings.highlightLowestCostEquipmentInInventory },
+            HyGardSettings::toggleHighlightLowestCostEquipmentInInventory
+        ),
+        SettingEntry(
+            "Highlight lowest-cost trinket",
+            "Mark the lowest-cost trinket item in your inventory with a red $.",
+            Category.INVENTORY,
+            { HyGardSettings.highlightLowestTrinketCostInInventory },
+            HyGardSettings::toggleHighlightLowestTrinketCostInInventory
+        ),
     )
 
     private var selectedCategory = Category.ALL
