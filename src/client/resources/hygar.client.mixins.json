@@ -1,6 +1,6 @@
 {
   "required": true,
-  "package": "dev.socksm.hydargard.client.mixin",
+  "package": "dev.socksm.hygar.client.mixin",
   "compatibilityLevel": "JAVA_25",
   "client": [
     "itemcost.AbstractContainerScreenAccessor",

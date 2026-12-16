@@ -1,4 +1,4 @@
-package dev.socksm.hydargard.mixin;
+package dev.socksm.hygar.mixin;
 
 import net.minecraft.server.MinecraftServer;
 import org.spongepowered.asm.mixin.Mixin;

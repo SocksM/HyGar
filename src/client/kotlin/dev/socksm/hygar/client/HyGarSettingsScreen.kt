@@ -1,4 +1,4 @@
-package dev.socksm.hydargard.client
+package dev.socksm.hygar.client
 
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.components.Button
@@ -10,7 +10,7 @@ import java.util.EnumMap
 import kotlin.math.max
 import kotlin.math.min
 
-class HyGardSettingsScreen : Screen(Component.literal("HydarGard Settings")) {
+class HyGarSettingsScreen : Screen(Component.literal("HyGar Settings")) {
     private enum class Category(val label: String) {
         ALL("All settings"),
         GENERAL("General"),
@@ -31,22 +31,22 @@ class HyGardSettingsScreen : Screen(Component.literal("HydarGard Settings")) {
             "Dim game background",
             "Darken the world behind this menu.",
             Category.INTERFACE,
-            { HyGardSettings.dimBackground },
-            HyGardSettings::toggleDimBackground
+            { HyGarSettings.dimBackground },
+            HyGarSettings::toggleDimBackground
         ),
         SettingEntry(
             "Highlight lowest-cost equipment",
             "Mark the lowest-cost equipment item in your inventory with a yellow $.",
             Category.INVENTORY,
-            { HyGardSettings.highlightLowestCostEquipmentInInventory },
-            HyGardSettings::toggleHighlightLowestCostEquipmentInInventory
+            { HyGarSettings.highlightLowestCostEquipmentInInventory },
+            HyGarSettings::toggleHighlightLowestCostEquipmentInInventory
         ),
         SettingEntry(
             "Highlight lowest-cost trinket",
             "Mark the lowest-cost trinket item in your inventory with a red $.",
             Category.INVENTORY,
-            { HyGardSettings.highlightLowestTrinketCostInInventory },
-            HyGardSettings::toggleHighlightLowestTrinketCostInInventory
+            { HyGarSettings.highlightLowestTrinketCostInInventory },
+            HyGarSettings::toggleHighlightLowestTrinketCostInInventory
         ),
     )
 
@@ -105,7 +105,7 @@ class HyGardSettingsScreen : Screen(Component.literal("HydarGard Settings")) {
     }
 
     override fun extractBackground(guiGraphics: GuiGraphicsExtractor) {
-        if (HyGardSettings.dimBackground) {
+        if (HyGarSettings.dimBackground) {
             extractTransparentBackground(guiGraphics)
         }
     }

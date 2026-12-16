@@ -1,6 +1,6 @@
 {
   "required": true,
-  "package": "dev.socksm.hydargard.mixin",
+  "package": "dev.socksm.hygar.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
     "ExampleMixin"

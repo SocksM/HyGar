@@ -18,4 +18,4 @@ pluginManagement {
 }
 
 // Should match your modid
-rootProject.name = 'hydargard'
+rootProject.name = 'hygar'

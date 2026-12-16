@@ -1,12 +1,12 @@
-package dev.socksm.hydargard.client
+package dev.socksm.hygar.client
 
 import net.fabricmc.loader.api.FabricLoader
 import java.io.IOException
 import java.nio.file.Files
 import java.util.*
 
-object HyGardSettings {
-    private val configFile = FabricLoader.getInstance().configDir.resolve("hydargard.properties")
+object HyGarSettings {
+    private val configFile = FabricLoader.getInstance().configDir.resolve("hygar.properties")
 
     const val DIM_BACKGROUND_IDENTIFIER = "dimBackground"
     const val HIGHLIGHT_LOWEST_COST_TRINKET_IN_INVENTORY_IDENTIFIER = "highlightLowestNonEquipmentCostInInventory"
@@ -30,9 +30,9 @@ object HyGardSettings {
                 highlightLowestCostEquipmentInInventory = properties.booleanProperty(HIGHLIGHT_LOWEST_COST_EQUIPMENT_IN_INVENTORY_IDENTIFIER, false)
             }
         } catch (exception: IOException) {
-            throw IllegalStateException("Could not load HydarGard settings from $configFile", exception)
+            throw IllegalStateException("Could not load HyGar settings from $configFile", exception)
         } catch (exception: IllegalArgumentException) {
-            throw IllegalStateException("Invalid HydarGard setting in $configFile", exception)
+            throw IllegalStateException("Invalid HyGar setting in $configFile", exception)
         }
     }
 
@@ -59,10 +59,10 @@ object HyGardSettings {
                     setProperty(DIM_BACKGROUND_IDENTIFIER, dimBackground.toString())
                     setProperty(HIGHLIGHT_LOWEST_COST_TRINKET_IN_INVENTORY_IDENTIFIER, highlightLowestTrinketCostInInventory.toString())
                     setProperty(HIGHLIGHT_LOWEST_COST_EQUIPMENT_IN_INVENTORY_IDENTIFIER, highlightLowestCostEquipmentInInventory.toString())
-                }.store(writer, "HydarGard client settings")
+                }.store(writer, "HyGar client settings")
             }
         } catch (exception: IOException) {
-            throw IllegalStateException("Could not save HydarGard settings to $configFile", exception)
+            throw IllegalStateException("Could not save HyGar settings to $configFile", exception)
         }
     }
 

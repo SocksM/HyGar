@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "id": "hydargard",
+  "id": "hygar",
   "version": "${version}",
-  "name": "HydarGard",
+  "name": "HyGar",
   "description": "This is an example description! Tell everyone what your mod is about!",
   "authors": [
     "Me!"
@@ -12,26 +12,26 @@
     "sources": "https://github.com/FabricMC/fabric-example-mod"
   },
   "license": "All-Rights-Reserved",
-  "icon": "assets/hydargard/icon.png",
+  "icon": "assets/hygar/icon.png",
   "environment": "*",
   "entrypoints": {
     "main": [
       {
-        "value": "dev.socksm.hydargard.HydarGard",
+        "value": "dev.socksm.hygar.HyGar",
         "adapter": "kotlin"
       }
     ],
     "client": [
       {
-        "value": "dev.socksm.hydargard.client.HydarGardClient",
+        "value": "dev.socksm.hygar.client.HyGarClient",
         "adapter": "kotlin"
       }
     ]
   },
   "mixins": [
-    "hydargard.mixins.json",
+    "hygar.mixins.json",
     {
-      "config": "hydargard.client.mixins.json",
+      "config": "hygar.client.mixins.json",
       "environment": "client"
     }
   ],

@@ -1,7 +1,7 @@
-package dev.socksm.hydargard.client.features.itemcost
+package dev.socksm.hygar.client.features.itemcost
 
-import dev.socksm.hydargard.client.HyGardSettings
-import dev.socksm.hydargard.client.general.RavengardItemType
+import dev.socksm.hygar.client.HyGarSettings
+import dev.socksm.hygar.client.general.RavengardItemType
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.world.entity.player.Inventory
@@ -21,8 +21,8 @@ object LowestCostItemHighlighter {
         screenTop: Int,
         guiGraphics: GuiGraphicsExtractor
     ) {
-        val highlightEquipment = HyGardSettings.highlightLowestCostEquipmentInInventory
-        val highlightNonEquipment = HyGardSettings.highlightLowestTrinketCostInInventory
+        val highlightEquipment = HyGarSettings.highlightLowestCostEquipmentInInventory
+        val highlightNonEquipment = HyGarSettings.highlightLowestTrinketCostInInventory
         if ((!highlightEquipment && !highlightNonEquipment) || playerInventory == null) return
 
         val pricedSlots = slots.withIndex().mapNotNull { [_, slot] ->

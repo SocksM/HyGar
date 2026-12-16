@@ -1,4 +1,4 @@
-package dev.socksm.hydargard.client.general
+package dev.socksm.hygar.client.general
 
 import net.minecraft.core.component.DataComponents
 import net.minecraft.world.item.ItemStack

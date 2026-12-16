@@ -1,6 +1,6 @@
-package dev.socksm.hydargard.client.mixin.itemcost;
+package dev.socksm.hygar.client.mixin.itemcost;
 
-import dev.socksm.hydargard.client.features.itemcost.LowestCostItemHighlighter;
+import dev.socksm.hygar.client.features.itemcost.LowestCostItemHighlighter;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -25,7 +25,7 @@ public abstract class LowestCostItemHighlighterMixin {
     protected int topPos;
 
     @Inject(method = "extractRenderState", at = @At("TAIL"))
-    private void hydargard$drawLowestCostMarkers(GuiGraphicsExtractor graphics, CallbackInfo callbackInfo) {
+    private void hygar$drawLowestCostMarkers(GuiGraphicsExtractor graphics, CallbackInfo callbackInfo) {
         var player = Minecraft.getInstance().player;
         LowestCostItemHighlighter.INSTANCE.drawHighlights(
                 menu.slots,

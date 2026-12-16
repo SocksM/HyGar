@@ -1,4 +1,4 @@
-package dev.socksm.hydargard.client.mixin.itemcost;
+package dev.socksm.hygar.client.mixin.itemcost;
 
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import org.spongepowered.asm.mixin.Mixin;
@@ -7,8 +7,8 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin(AbstractContainerScreen.class)
 public interface AbstractContainerScreenAccessor {
     @Accessor("leftPos")
-    int hydargard$getLeftPos();
+    int hygar$getLeftPos();
 
     @Accessor("topPos")
-    int hydargard$getTopPos();
+    int hygar$getTopPos();
 }

@@ -1,11 +1,11 @@
-package dev.socksm.hydargard
+package dev.socksm.hygar
 
 import net.fabricmc.api.ModInitializer
 import net.minecraft.resources.Identifier
 import org.slf4j.LoggerFactory
 
-object HydarGard : ModInitializer {
-    const val MOD_ID: String = "hydargard"
+object HyGar : ModInitializer {
+    const val MOD_ID: String = "hygar"
 
     private val LOGGER = LoggerFactory.getLogger(MOD_ID)
 
