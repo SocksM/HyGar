@@ -12,6 +12,7 @@ object HyGarSettings {
     const val HIGHLIGHT_LOWEST_COST_TRINKET_IN_INVENTORY_IDENTIFIER = "highlightLowestNonEquipmentCostInInventory"
     const val HIGHLIGHT_LOWEST_COST_EQUIPMENT_IN_INVENTORY_IDENTIFIER = "highlightLowestCostEquipmentInInventory"
     const val HIGHLIGHT_SELLABLE_ITEMS_IN_SELL_UI_IDENTIFIER = "highlightSellableItemsInSellUI"
+    const val ALSO_PUT_X_ON_NON_CURRENT_CLASS_CRAFTS_IDENTIFIER = "alsoPutXOnNonCurrentClassCrafts"
 
     var dimBackground: Boolean = true
         private set
@@ -20,6 +21,8 @@ object HyGarSettings {
     var highlightLowestCostEquipmentInInventory: Boolean = false
         private set
     var highlightSellableItemsInSellUI: Boolean = false
+        private set
+    var alsoPutXOnNonCurrentClassCrafts: Boolean = false
         private set
 
     fun load() {
@@ -32,6 +35,7 @@ object HyGarSettings {
                 highlightLowestTrinketCostInInventory = properties.booleanProperty(HIGHLIGHT_LOWEST_COST_TRINKET_IN_INVENTORY_IDENTIFIER, false)
                 highlightLowestCostEquipmentInInventory = properties.booleanProperty(HIGHLIGHT_LOWEST_COST_EQUIPMENT_IN_INVENTORY_IDENTIFIER, false)
                 highlightSellableItemsInSellUI = properties.booleanProperty(HIGHLIGHT_SELLABLE_ITEMS_IN_SELL_UI_IDENTIFIER, false)
+                alsoPutXOnNonCurrentClassCrafts = properties.booleanProperty(ALSO_PUT_X_ON_NON_CURRENT_CLASS_CRAFTS_IDENTIFIER, false)
             }
         } catch (exception: IOException) {
             throw IllegalStateException("Could not load HyGar settings from $configFile", exception)
@@ -60,6 +64,11 @@ object HyGarSettings {
         save()
     }
 
+    fun toggleAlsoPutXOnNonCurrentClassCrafts() {
+        alsoPutXOnNonCurrentClassCrafts = !alsoPutXOnNonCurrentClassCrafts
+        save()
+    }
+
     private fun save() {
         try {
             Files.createDirectories(configFile.parent)
@@ -69,6 +78,7 @@ object HyGarSettings {
                     setProperty(HIGHLIGHT_LOWEST_COST_TRINKET_IN_INVENTORY_IDENTIFIER, highlightLowestTrinketCostInInventory.toString())
                     setProperty(HIGHLIGHT_LOWEST_COST_EQUIPMENT_IN_INVENTORY_IDENTIFIER, highlightLowestCostEquipmentInInventory.toString())
                     setProperty(HIGHLIGHT_SELLABLE_ITEMS_IN_SELL_UI_IDENTIFIER, highlightSellableItemsInSellUI.toString())
+                    setProperty(ALSO_PUT_X_ON_NON_CURRENT_CLASS_CRAFTS_IDENTIFIER, alsoPutXOnNonCurrentClassCrafts.toString())
                 }.store(writer, "HyGar client settings")
             }
         } catch (exception: IOException) {

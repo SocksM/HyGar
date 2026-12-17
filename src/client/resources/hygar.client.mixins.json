@@ -6,7 +6,8 @@
     "lowestitemcost.AbstractContainerScreenAccessor",
     "lowestitemcost.LowestCostItemHighlighterMixin",
     "lowestitemcost.LowestCostItemHighlighterInventoryMixin",
-    "sellhighlighting.SellItemHighlighterMixin"
+    "sellhighlighting.SellItemHighlighterMixin",
+    "marknoclasscrafts.MarkNonClassCraftsMixin"
   ],
   "injectors": {
     "defaultRequire": 1

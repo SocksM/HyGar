@@ -54,7 +54,14 @@ class HyGarSettingsScreen : Screen(Component.literal("HyGar Settings")) {
             Category.INVENTORY,
             { HyGarSettings.highlightSellableItemsInSellUI },
             HyGarSettings::toggleHighlightSellableItemsInSellUI
-        )
+        ),
+        SettingEntry(
+            "Put an 'x' non-current class crafts",
+            "Mark crafts that are not for your current class with a yellow 'x'. Similar to how the game marks crafts you currently cant do.",
+            Category.INVENTORY,
+            { HyGarSettings.alsoPutXOnNonCurrentClassCrafts },
+            HyGarSettings::toggleAlsoPutXOnNonCurrentClassCrafts
+        ),
     )
 
     private var selectedCategory = Category.ALL
