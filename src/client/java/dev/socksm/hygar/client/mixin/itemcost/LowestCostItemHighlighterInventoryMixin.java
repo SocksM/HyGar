@@ -10,6 +10,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+// TODO should probably just merge this into the other mixin, but I don't know how to, it just doesnt active on inventory screens for some reason. I think it has to do with the fact that InventoryScreen is a subclass of AbstractContainerScreen, but I don't know how to fix it.
 @Mixin(InventoryScreen.class)
 public abstract class LowestCostItemHighlighterInventoryMixin {
     @Inject(method = "extractRenderState", at = @At("TAIL"))
