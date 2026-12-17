@@ -4,10 +4,10 @@
   "compatibilityLevel": "JAVA_25",
   "client": [
     "lowestitemcost.AbstractContainerScreenAccessor",
-    "lowestitemcost.LowestCostItemHighlighterMixin",
     "lowestitemcost.LowestCostItemHighlighterInventoryMixin",
-    "sellhighlighting.SellItemHighlighterMixin",
-    "marknoclasscrafts.MarkNonClassCraftsMixin"
+    "lowestitemcost.LowestCostItemHighlighterMixin",
+    "marknoclasscrafts.MarkNonClassCraftsMixin",
+    "sellhighlighting.SellItemHighlighterMixin"
   ],
   "injectors": {
     "defaultRequire": 1

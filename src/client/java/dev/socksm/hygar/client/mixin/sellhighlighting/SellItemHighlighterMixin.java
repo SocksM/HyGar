@@ -28,11 +28,11 @@ public abstract class SellItemHighlighterMixin {
     private void hygar$drawSellItemHighlights(GuiGraphicsExtractor graphics, CallbackInfo callbackInfo) {
         var player = Minecraft.getInstance().player;
         SellUiItemHighlighter.INSTANCE.drawHighlights(
-                menu,
-                player == null ? null : player.getInventory(),
-                leftPos,
-                topPos,
-                graphics
+            menu,
+            player == null ? null : player.getInventory(),
+            leftPos,
+            topPos,
+            graphics
         );
     }
 }

@@ -23,7 +23,7 @@ class HyGarSettingsScreen : Screen(Component.literal("HyGar Settings")) {
         val description: String,
         val category: Category,
         val enabled: () -> Boolean,
-        val toggle: () -> Unit
+        val toggle: () -> Unit,
     )
 
     private val settings = listOf(
@@ -32,35 +32,35 @@ class HyGarSettingsScreen : Screen(Component.literal("HyGar Settings")) {
             "Darken the world behind this menu.",
             Category.INTERFACE,
             { HyGarSettings.dimBackground },
-            HyGarSettings::toggleDimBackground
+            HyGarSettings::toggleDimBackground,
         ),
         SettingEntry(
             "Highlight lowest-cost equipment",
             "Mark the lowest-cost equipment item in your inventory with a yellow $.",
             Category.INVENTORY,
             { HyGarSettings.highlightLowestCostEquipmentInInventory },
-            HyGarSettings::toggleHighlightLowestCostEquipmentInInventory
+            HyGarSettings::toggleHighlightLowestCostEquipmentInInventory,
         ),
         SettingEntry(
             "Highlight lowest-cost trinket",
             "Mark the lowest-cost trinket item in your inventory with a red $.",
             Category.INVENTORY,
             { HyGarSettings.highlightLowestTrinketCostInInventory },
-            HyGarSettings::toggleHighlightLowestTrinketCostInInventory
+            HyGarSettings::toggleHighlightLowestTrinketCostInInventory,
         ),
         SettingEntry(
             "Highlight sellable items in Sell UI's",
             "Mark items that can be sold in the Sell UI with a green box around the item.",
             Category.INVENTORY,
             { HyGarSettings.highlightSellableItemsInSellUI },
-            HyGarSettings::toggleHighlightSellableItemsInSellUI
+            HyGarSettings::toggleHighlightSellableItemsInSellUI,
         ),
         SettingEntry(
             "Put an 'x' non-current class crafts",
             "Mark crafts that are not for your current class with a yellow 'x'. Similar to how the game marks crafts you currently cant do.",
             Category.INVENTORY,
             { HyGarSettings.alsoPutXOnNonCurrentClassCrafts },
-            HyGarSettings::toggleAlsoPutXOnNonCurrentClassCrafts
+            HyGarSettings::toggleAlsoPutXOnNonCurrentClassCrafts,
         ),
     )
 
@@ -91,10 +91,10 @@ class HyGarSettingsScreen : Screen(Component.literal("HyGar Settings")) {
 
         Category.entries.forEachIndexed { index, category ->
             val categoryButton = Button.builder(categoryButtonLabel(category)) {
-                    selectedCategory = category
-                    scrollOffset = 0
-                    refreshCategoryButtons()
-                }.bounds(panelX + 12, panelY + 42 + index * 30, sidebarWidth - 24, 24).build()
+                selectedCategory = category
+                scrollOffset = 0
+                refreshCategoryButtons()
+            }.bounds(panelX + 12, panelY + 42 + index * 30, sidebarWidth - 24, 24).build()
             categoryButtons[category] = categoryButton
             addRenderableWidget(categoryButton)
         }
@@ -105,7 +105,7 @@ class HyGarSettingsScreen : Screen(Component.literal("HyGar Settings")) {
             panelY + 48,
             settingsWidth,
             26,
-            Component.literal("Search settings")
+            Component.literal("Search settings"),
         ).apply {
             setHint(Component.literal("Search settings..."))
         }
@@ -114,7 +114,7 @@ class HyGarSettingsScreen : Screen(Component.literal("HyGar Settings")) {
         addRenderableWidget(
             Button.builder(Component.literal("Done")) {
                 onClose()
-            }.bounds(panelX + panelWidth - 92, panelY + panelHeight - 34, 80, 22).build()
+            }.bounds(panelX + panelWidth - 92, panelY + panelHeight - 34, 80, 22).build(),
         )
     }
 
@@ -135,7 +135,7 @@ class HyGarSettingsScreen : Screen(Component.literal("HyGar Settings")) {
             selectedCategory.label,
             settingsX,
             panelY + 36,
-            0xFFFFFFFF.toInt()
+            0xFFFFFFFF.toInt(),
         )
 
         drawSettings(guiGraphics)
@@ -144,7 +144,7 @@ class HyGarSettingsScreen : Screen(Component.literal("HyGar Settings")) {
 
     override fun mouseClicked(
         event: MouseButtonEvent,
-        doubleClick: Boolean
+        doubleClick: Boolean,
     ): Boolean {
         if (super.mouseClicked(event, doubleClick)) return true
         if (!event.isLeftMouse() || event.x() < settingsX || event.x() > settingsX + settingsWidth) return false
@@ -163,7 +163,7 @@ class HyGarSettingsScreen : Screen(Component.literal("HyGar Settings")) {
         mouseX: Double,
         mouseY: Double,
         horizontalAmount: Double,
-        verticalAmount: Double
+        verticalAmount: Double,
     ): Boolean {
         if (mouseX < settingsX || mouseX > settingsX + settingsWidth ||
             mouseY < settingsY || mouseY > settingsY + settingsHeight
@@ -196,7 +196,7 @@ class HyGarSettingsScreen : Screen(Component.literal("HyGar Settings")) {
                 y,
                 settingsX + settingsWidth,
                 y + rowHeight - 2,
-                0xFF242832.toInt()
+                0xFF242832.toInt(),
             )
             guiGraphics.text(font, setting.name, settingsX + 10, y + 7, 0xFFFFFFFF.toInt())
 
@@ -205,7 +205,7 @@ class HyGarSettingsScreen : Screen(Component.literal("HyGar Settings")) {
                 setting.description,
                 settingsX + 10,
                 y + 22,
-                0xFFADB5C8.toInt()
+                0xFFADB5C8.toInt(),
             )
 
             val stateColor = if (setting.enabled()) 0xFF62D394.toInt() else 0xFF858B99.toInt()
@@ -213,7 +213,13 @@ class HyGarSettingsScreen : Screen(Component.literal("HyGar Settings")) {
             val switchWidth = 32
             val switchX = settingsX + settingsWidth - switchWidth - 10
             guiGraphics.fill(switchX, y + 6, switchX + switchWidth, y + rowHeight - 8, stateColor)
-            guiGraphics.centeredText(font, stateText, switchX + switchWidth / 2, y + rowHeight / 2 - 4, 0xFF101218.toInt())
+            guiGraphics.centeredText(
+                font,
+                stateText,
+                switchX + switchWidth / 2,
+                y + rowHeight / 2 - 4,
+                0xFF101218.toInt(),
+            )
         }
 
         if (filtered.size > visibleRows) {
@@ -222,17 +228,17 @@ class HyGarSettingsScreen : Screen(Component.literal("HyGar Settings")) {
                 "${scrollOffset + 1}-${min(scrollOffset + visibleRows, filtered.size)} of ${filtered.size}",
                 settingsX,
                 panelY + panelHeight - 28,
-                0xFFADB5C8.toInt()
+                0xFFADB5C8.toInt(),
             )
         }
     }
 
     private fun filteredSettings(): List<SettingEntry> {
         val query = searchBox?.value?.trim()?.lowercase().orEmpty()
-        return settings.filter { setting ->
-            (selectedCategory == Category.ALL || setting.category == selectedCategory) &&
-                (query.isEmpty() || setting.name.lowercase().contains(query) ||
-                    setting.description.lowercase().contains(query))
+        return settings.filter { (val name, val description, val category) ->
+            (selectedCategory == Category.ALL || category == selectedCategory) &&
+                    (query.isEmpty() || name.lowercase().contains(query) ||
+                            description.lowercase().contains(query))
         }
     }
 
@@ -243,10 +249,10 @@ class HyGarSettingsScreen : Screen(Component.literal("HyGar Settings")) {
     }
 
     private fun refreshCategoryButtons() {
-        categoryButtons.forEach { (category, button) ->
+        categoryButtons.forEach { [category, button] ->
             button.message = categoryButtonLabel(category)
         }
     }
 
-    private fun rowHeight(): Int = 50
+    private fun rowHeight(): Int = 40
 }

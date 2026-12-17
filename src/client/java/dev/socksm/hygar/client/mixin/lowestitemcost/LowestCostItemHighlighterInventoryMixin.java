@@ -19,11 +19,11 @@ public abstract class LowestCostItemHighlighterInventoryMixin {
         var screen = (AbstractContainerScreen<?>) (Object) this;
         var accessor = (AbstractContainerScreenAccessor) this;
         LowestCostItemHighlighter.INSTANCE.drawHighlights(
-                screen.getMenu().slots,
-                player == null ? null : player.getInventory(),
-                accessor.hygar$getLeftPos(),
-                accessor.hygar$getTopPos(),
-                graphics
+            screen.getMenu().slots,
+            player == null ? null : player.getInventory(),
+            accessor.hygar$getLeftPos(),
+            accessor.hygar$getTopPos(),
+            graphics
         );
     }
 }

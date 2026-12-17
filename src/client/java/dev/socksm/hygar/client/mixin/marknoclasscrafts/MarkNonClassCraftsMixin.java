@@ -28,10 +28,10 @@ public abstract class MarkNonClassCraftsMixin {
     private void hygar$drawSellItemHighlights(GuiGraphicsExtractor graphics, CallbackInfo callbackInfo) {
         var player = Minecraft.getInstance().player;
         NonClassCraftsMarker.INSTANCE.drawMarkers(
-                menu.slots,
-                leftPos,
-                topPos,
-                graphics
+            menu.slots,
+            leftPos,
+            topPos,
+            graphics
         );
     }
 }
