@@ -34,6 +34,16 @@ jobs:
           version="${GITHUB_REF_NAME#v}"
           echo "version=$version" >> "$GITHUB_OUTPUT"
           ./gradlew build "-Pversion=$version"
+      - name: publish to Modrinth
+        uses: cloudnode-pro/modrinth-publish@v2
+        with:
+          token: ${{ secrets.MODRINTH_TOKEN }}
+          project: ${{ vars.MODRINTH_PROJECT_ID }}
+          version: ${{ steps.build.outputs.version }}
+          loaders: fabric
+          game-versions: '26.4'
+          files: build/libs/hygar-${{ steps.build.outputs.version }}.jar
+          changelog: "Patch notes: [HyGar ${{ steps.build.outputs.version }}](https://github.com/SocksM/HyGar/releases/tag/${{ github.ref_name }})"
       - name: create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
