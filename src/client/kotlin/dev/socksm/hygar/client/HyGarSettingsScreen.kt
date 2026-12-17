@@ -48,6 +48,13 @@ class HyGarSettingsScreen : Screen(Component.literal("HyGar Settings")) {
             { HyGarSettings.highlightLowestTrinketCostInInventory },
             HyGarSettings::toggleHighlightLowestTrinketCostInInventory
         ),
+        SettingEntry(
+            "Highlight sellable items in Sell UI's",
+            "Mark items that can be sold in the Sell UI with a green box around the item.",
+            Category.INVENTORY,
+            { HyGarSettings.highlightSellableItemsInSellUI },
+            HyGarSettings::toggleHighlightSellableItemsInSellUI
+        )
     )
 
     private var selectedCategory = Category.ALL

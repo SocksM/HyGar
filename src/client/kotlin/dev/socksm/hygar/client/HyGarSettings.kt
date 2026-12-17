@@ -11,12 +11,15 @@ object HyGarSettings {
     const val DIM_BACKGROUND_IDENTIFIER = "dimBackground"
     const val HIGHLIGHT_LOWEST_COST_TRINKET_IN_INVENTORY_IDENTIFIER = "highlightLowestNonEquipmentCostInInventory"
     const val HIGHLIGHT_LOWEST_COST_EQUIPMENT_IN_INVENTORY_IDENTIFIER = "highlightLowestCostEquipmentInInventory"
+    const val HIGHLIGHT_SELLABLE_ITEMS_IN_SELL_UI_IDENTIFIER = "highlightSellableItemsInSellUI"
 
     var dimBackground: Boolean = true
         private set
     var highlightLowestTrinketCostInInventory: Boolean = false
         private set
     var highlightLowestCostEquipmentInInventory: Boolean = false
+        private set
+    var highlightSellableItemsInSellUI: Boolean = false
         private set
 
     fun load() {
@@ -28,6 +31,7 @@ object HyGarSettings {
                 dimBackground = properties.booleanProperty(DIM_BACKGROUND_IDENTIFIER, true)
                 highlightLowestTrinketCostInInventory = properties.booleanProperty(HIGHLIGHT_LOWEST_COST_TRINKET_IN_INVENTORY_IDENTIFIER, false)
                 highlightLowestCostEquipmentInInventory = properties.booleanProperty(HIGHLIGHT_LOWEST_COST_EQUIPMENT_IN_INVENTORY_IDENTIFIER, false)
+                highlightSellableItemsInSellUI = properties.booleanProperty(HIGHLIGHT_SELLABLE_ITEMS_IN_SELL_UI_IDENTIFIER, false)
             }
         } catch (exception: IOException) {
             throw IllegalStateException("Could not load HyGar settings from $configFile", exception)
@@ -51,6 +55,11 @@ object HyGarSettings {
         save()
     }
 
+    fun toggleHighlightSellableItemsInSellUI() {
+        highlightSellableItemsInSellUI = !highlightSellableItemsInSellUI
+        save()
+    }
+
     private fun save() {
         try {
             Files.createDirectories(configFile.parent)
@@ -59,6 +68,7 @@ object HyGarSettings {
                     setProperty(DIM_BACKGROUND_IDENTIFIER, dimBackground.toString())
                     setProperty(HIGHLIGHT_LOWEST_COST_TRINKET_IN_INVENTORY_IDENTIFIER, highlightLowestTrinketCostInInventory.toString())
                     setProperty(HIGHLIGHT_LOWEST_COST_EQUIPMENT_IN_INVENTORY_IDENTIFIER, highlightLowestCostEquipmentInInventory.toString())
+                    setProperty(HIGHLIGHT_SELLABLE_ITEMS_IN_SELL_UI_IDENTIFIER, highlightSellableItemsInSellUI.toString())
                 }.store(writer, "HyGar client settings")
             }
         } catch (exception: IOException) {
