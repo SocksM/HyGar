@@ -6,6 +6,7 @@ import net.minecraft.client.gui.components.EditBox
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.client.input.MouseButtonEvent
 import net.minecraft.network.chat.Component
+import net.minecraft.util.FormattedCharSequence
 import java.util.EnumMap
 import kotlin.math.max
 import kotlin.math.min
@@ -24,6 +25,12 @@ class HyGarSettingsScreen : Screen(Component.literal("HyGar Settings")) {
         val category: Category,
         val enabled: () -> Boolean,
         val toggle: () -> Unit,
+    )
+
+    private data class SettingLayout(
+        val setting: SettingEntry,
+        val descriptionLines: List<FormattedCharSequence>,
+        val height: Int,
     )
 
     private val settings = listOf(
@@ -149,12 +156,18 @@ class HyGarSettingsScreen : Screen(Component.literal("HyGar Settings")) {
         if (super.mouseClicked(event, doubleClick)) return true
         if (!event.isLeftMouse() || event.x() < settingsX || event.x() > settingsX + settingsWidth) return false
 
-        val rowHeight = rowHeight()
-        val index = ((event.y().toInt() - settingsY) / rowHeight) + scrollOffset
-        val visible = filteredSettings()
-        if (event.y().toInt() !in settingsY until settingsY + settingsHeight || index !in visible.indices) return false
+        val layouts = settingLayouts(filteredSettings())
+        val clickY = event.y().toInt()
+        if (clickY !in settingsY until settingsY + settingsHeight) return false
 
-        visible[index].toggle()
+        var rowY = settingsY
+        val clickedSetting = layouts.drop(scrollOffset).firstOrNull { layout ->
+            val matches = clickY in rowY until rowY + layout.height
+            rowY += layout.height
+            matches
+        }?.setting ?: return false
+
+        clickedSetting.toggle()
         refreshCategoryButtons()
         return true
     }
@@ -171,66 +184,84 @@ class HyGarSettingsScreen : Screen(Component.literal("HyGar Settings")) {
             return super.mouseScrolled(mouseX, mouseY, horizontalAmount, verticalAmount)
         }
 
-        val visibleRows = max(1, settingsHeight / rowHeight())
-        val maximumOffset = max(0, filteredSettings().size - visibleRows)
+        val maximumOffset = maximumScrollOffset(settingLayouts(filteredSettings()))
         scrollOffset = (scrollOffset - verticalAmount.toInt()).coerceIn(0, maximumOffset)
         return true
     }
 
     private fun drawSettings(guiGraphics: GuiGraphicsExtractor) {
-        val filtered = filteredSettings()
-        val rowHeight = rowHeight()
-        val visibleRows = max(1, settingsHeight / rowHeight)
-        val maximumOffset = max(0, filtered.size - visibleRows)
+        val layouts = settingLayouts(filteredSettings())
+        val maximumOffset = maximumScrollOffset(layouts)
         scrollOffset = scrollOffset.coerceIn(0, maximumOffset)
 
-        if (filtered.isEmpty()) {
+        if (layouts.isEmpty()) {
             guiGraphics.text(font, "No settings found.", settingsX, settingsY + 8, 0xFFB8C0D4.toInt())
             return
         }
 
-        filtered.drop(scrollOffset).take(visibleRows).forEachIndexed { visibleIndex, setting ->
-            val y = settingsY + visibleIndex * rowHeight
+        var y = settingsY
+        var lastVisibleIndex = scrollOffset - 1
+        for ([visibleIndex, layout] in layouts.drop(scrollOffset).withIndex()) {
+            if (y + layout.height > settingsY + settingsHeight) break
+
             guiGraphics.fill(
                 settingsX,
                 y,
                 settingsX + settingsWidth,
-                y + rowHeight - 2,
+                y + layout.height - 2,
                 0xFF242832.toInt(),
             )
-            guiGraphics.text(font, setting.name, settingsX + 10, y + 7, 0xFFFFFFFF.toInt())
+            guiGraphics.text(font, layout.setting.name, settingsX + 10, y + 7, 0xFFFFFFFF.toInt())
 
-            guiGraphics.text(
-                font,
-                setting.description,
-                settingsX + 10,
-                y + 22,
-                0xFFADB5C8.toInt(),
-            )
+            layout.descriptionLines.forEachIndexed { lineIndex, line ->
+                guiGraphics.text(font, line, settingsX + 10, y + 22 + lineIndex * font.lineHeight, 0xFFADB5C8.toInt())
+            }
 
-            val stateColor = if (setting.enabled()) 0xFF62D394.toInt() else 0xFF858B99.toInt()
-            val stateText = if (setting.enabled()) "ON" else "OFF"
+            val stateColor = if (layout.setting.enabled()) 0xFF62D394.toInt() else 0xFF858B99.toInt()
+            val stateText = if (layout.setting.enabled()) "ON" else "OFF"
             val switchWidth = 32
             val switchX = settingsX + settingsWidth - switchWidth - 10
-            guiGraphics.fill(switchX, y + 6, switchX + switchWidth, y + rowHeight - 8, stateColor)
+            guiGraphics.fill(switchX, y + 6, switchX + switchWidth, y + layout.height - 8, stateColor)
             guiGraphics.centeredText(
                 font,
                 stateText,
                 switchX + switchWidth / 2,
-                y + rowHeight / 2 - 4,
+                y + layout.height / 2 - 4,
                 0xFF101218.toInt(),
             )
+            y += layout.height
+            lastVisibleIndex = scrollOffset + visibleIndex
         }
 
-        if (filtered.size > visibleRows) {
+        if (maximumOffset > 0) {
             guiGraphics.text(
                 font,
-                "${scrollOffset + 1}-${min(scrollOffset + visibleRows, filtered.size)} of ${filtered.size}",
+                "${scrollOffset + 1}-${lastVisibleIndex + 1} of ${layouts.size}",
                 settingsX,
                 panelY + panelHeight - 28,
                 0xFFADB5C8.toInt(),
             )
         }
+    }
+
+    private fun settingLayouts(filtered: List<SettingEntry>): List<SettingLayout> {
+        val switchX = settingsX + settingsWidth - 32 - 10
+        val descriptionWidth = max(1, switchX - (settingsX + 10) - 12)
+        return filtered.map { setting ->
+            val lines = font.split(Component.literal(setting.description), descriptionWidth)
+            val height = max(40, 22 + lines.size * font.lineHeight + 8)
+            SettingLayout(setting, lines, height)
+        }
+    }
+
+    private fun maximumScrollOffset(layouts: List<SettingLayout>): Int {
+        var remainingHeight = layouts.sumOf { it.height }
+        var offset = 0
+        while (offset < layouts.size && remainingHeight > settingsHeight) {
+            remainingHeight -= layouts[offset].height
+            offset++
+        }
+        return offset
     }
 
     private fun filteredSettings(): List<SettingEntry> {
@@ -253,6 +284,4 @@ class HyGarSettingsScreen : Screen(Component.literal("HyGar Settings")) {
             button.message = categoryButtonLabel(category)
         }
     }
-
-    private fun rowHeight(): Int = 40
 }
