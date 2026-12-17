@@ -13,14 +13,8 @@
   },
   "license": "All-Rights-Reserved",
   "icon": "assets/hygar/icon.png",
-  "environment": "*",
+  "environment": "client",
   "entrypoints": {
-    "main": [
-      {
-        "value": "dev.socksm.hygar.HyGar",
-        "adapter": "kotlin"
-      }
-    ],
     "client": [
       {
         "value": "dev.socksm.hygar.client.HyGarClient",
@@ -29,7 +23,6 @@
     ]
   },
   "mixins": [
-    "hygar.mixins.json",
     {
       "config": "hygar.client.mixins.json",
       "environment": "client"
