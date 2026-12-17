@@ -3,13 +3,13 @@
   "id": "hygar",
   "version": "${version}",
   "name": "HyGar",
-  "description": "This is an example description! Tell everyone what your mod is about!",
+  "description": "A Hypixel Ravengard QOL mod.",
   "authors": [
-    "Me!"
+    "Socks_m/SocksM"
   ],
   "contact": {
-    "homepage": "https://fabricmc.net/",
-    "sources": "https://github.com/FabricMC/fabric-example-mod"
+    "homepage": "https://modrinth.com/project/lkmKqPAy",
+    "sources": "https://github.com/SocksM/HyGar"
   },
   "license": "All-Rights-Reserved",
   "icon": "assets/hygar/icon.png",
