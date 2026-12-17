@@ -3,9 +3,17 @@ on:
   pull_request:
     paths-ignore:
       - '*.md'
+      - 'LICENSE'
+      - '.gitignore'
+      - '.github/workflows/release.yml'
+      - '.gitattributes'
   push:
     paths-ignore:
       - '*.md'
+      - 'LICENSE'
+      - '.gitignore'
+      - '.github/workflows/release.yml'
+      - '.gitattributes'
 
 jobs:
   build:
