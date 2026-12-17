@@ -1,4 +1,4 @@
-package dev.socksm.hygar.client.features.itemcost
+package dev.socksm.hygar.client.features.lowestitemcost
 
 import net.minecraft.core.component.DataComponents
 import net.minecraft.world.item.ItemInstance

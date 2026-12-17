@@ -1,4 +1,4 @@
-package dev.socksm.hygar.client.features.itemcost
+package dev.socksm.hygar.client.features.lowestitemcost
 
 import dev.socksm.hygar.client.HyGarSettings
 import dev.socksm.hygar.client.general.RavengardItemType

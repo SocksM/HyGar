@@ -1,6 +1,6 @@
-package dev.socksm.hygar.client.mixin.itemcost;
+package dev.socksm.hygar.client.mixin.lowestitemcost;
 
-import dev.socksm.hygar.client.features.itemcost.LowestCostItemHighlighter;
+import dev.socksm.hygar.client.features.lowestitemcost.LowestCostItemHighlighter;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;

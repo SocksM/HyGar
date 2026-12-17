@@ -3,9 +3,9 @@
   "package": "dev.socksm.hygar.client.mixin",
   "compatibilityLevel": "JAVA_25",
   "client": [
-    "itemcost.AbstractContainerScreenAccessor",
-    "itemcost.LowestCostItemHighlighterMixin",
-    "itemcost.LowestCostItemHighlighterInventoryMixin"
+    "lowestitemcost.AbstractContainerScreenAccessor",
+    "lowestitemcost.LowestCostItemHighlighterMixin",
+    "lowestitemcost.LowestCostItemHighlighterInventoryMixin"
   ],
   "injectors": {
     "defaultRequire": 1
