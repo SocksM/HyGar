@@ -11,7 +11,7 @@
     "homepage": "https://modrinth.com/project/lkmKqPAy",
     "sources": "https://github.com/SocksM/HyGar"
   },
-  "license": "All-Rights-Reserved",
+  "license": "MIT",
   "icon": "assets/hygar/icon.png",
   "environment": "client",
   "entrypoints": {
